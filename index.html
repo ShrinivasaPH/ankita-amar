@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ankita Amar — Actress</title>
+<meta name="description" content="Ankita Amar — Kannada actress, singer and Bharatanatyam dancer. SIIMA Best Female Debut (Kannada) for Ibbani Tabbida Ileyali.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Instrument+Sans:ital,wght@0,400;0,600;1,400&family=Noto+Serif+Kannada:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a premiere-night press kit — bright, warm, playful, confident.
+IDEA: the page behaves like a reel of 35mm film: countdown leader, billing block, ticket stubs, festival laurels, end credits.
+PICTURE: a tilted film strip carrying her stills across the hero, under a poster-sized name.
+COLOUR and TYPE: white ground; Mysuru-silk aubergine and peacock teal as deep fields; marigold and kumkum pink as accents. Big Shoulders Display + Instrument Sans + Noto Serif Kannada.
+LAYOUT: poster stack: name across, strip below, billing block; bands alternate white and deep silk to the footer.
+*/
+:root{color-scheme:light;--bg:#fff;--ink:#21142a;--soft:#6b5d72;--plum:#2a1533;--teal:#0d5754;--gold:#f2a900;--pink:#d61f69;--mist:#f4eff6;--line:#e6dde9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,52px);font-weight:900}
+h3{font-size:26px;font-weight:700}
+p{margin:0 0 1em}
+a{color:inherit}
+.kn{font-family:"Noto Serif Kannada",serif}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.lede{max-width:62ch;color:var(--soft);font-size:18px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:4px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font:900 24px "Big Shoulders Display",sans-serif;text-decoration:none;letter-spacing:.02em}
+.logo b{color:var(--pink)}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:600;font-size:15px}
+.links a:hover{background:var(--mist)}
+
+/* leader countdown */
+#leader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#fff;transition:opacity .5s}
+#leader.out{opacity:0;pointer-events:none}
+.dial{width:min(62vw,340px);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;border:6px solid var(--plum);background:conic-gradient(var(--gold) var(--a,0deg),#fff 0)}
+.dial::before,.dial::after{content:"";position:absolute;background:var(--plum)}
+.dial::before{width:2px;height:100%}.dial::after{height:2px;width:100%}
+.dial span{position:relative;z-index:1;font:900 clamp(96px,22vw,180px)/1 "Big Shoulders Display";color:var(--plum);background:#fff;border-radius:50%;width:62%;aspect-ratio:1;display:grid;place-items:center;border:4px solid var(--plum)}
+#skip{position:absolute;bottom:32px;font:600 16px "Instrument Sans";background:none;border:2px solid var(--plum);color:var(--plum);border-radius:999px;padding:10px 22px;cursor:pointer;min-height:44px}
+
+/* hero */
+.hero{padding:clamp(28px,5vw,64px) max(5vw,16px) 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:120%;background:radial-gradient(closest-side,rgba(242,169,0,.28),transparent);pointer-events:none}
+.billing{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:600;color:var(--soft);font-size:15px}
+.name{font-size:clamp(76px,17vw,232px);font-weight:900;letter-spacing:-.01em;line-height:.86;margin:14px 0 6px;color:var(--plum)}
+.name span{display:block;color:var(--pink)}
+.kname{font-size:clamp(22px,3vw,34px);font-weight:700;color:var(--teal)}
+.strip{margin:44px -8vw 0;transform:rotate(-3deg);background:var(--plum);padding:26px 0;position:relative}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,transparent 0 14px,#fff 14px 30px,transparent 30px 44px)}
+.strip::before{top:7px}.strip::after{bottom:7px}
+.frames{display:flex;gap:14px;padding:0 8vw;animation:roll 40s linear infinite;width:max-content}
+@keyframes roll{to{transform:translateX(-50%)}}
+.frame{width:clamp(170px,22vw,280px);aspect-ratio:4/5;border-radius:6px;overflow:hidden;position:relative;flex:none;background:linear-gradient(150deg,var(--teal),var(--plum) 70%)}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.frame figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(33,20,42,.85))}
+.frame .ph{position:absolute;inset:0;display:grid;place-items:center;font:900 64px "Big Shoulders Display";color:rgba(255,255,255,.16)}
+.credits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:26px;padding:64px 0 clamp(40px,6vw,72px)}
+.credits div{border-top:3px solid var(--plum);padding-top:12px}
+.credits small{display:block;color:var(--soft);font-size:14px}
+.credits strong{font:700 24px "Big Shoulders Display";display:block}
+
+/* marquee */
+.ticker{background:var(--gold);color:var(--plum);overflow:hidden;white-space:nowrap;font:800 22px "Big Shoulders Display";padding:12px 0}
+.ticker div{display:inline-block;animation:roll 30s linear infinite}
+.ticker span{padding:0 28px}
+
+/* acts */
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin-top:40px}
+.act{background:var(--mist);border-radius:18px;padding:26px 24px}
+.act em{font:900 44px/1 "Big Shoulders Display";font-style:normal;color:var(--pink);display:block;margin-bottom:10px}
+.act h3{margin-bottom:10px}
+.act p{color:var(--soft);font-size:16px;margin:0}
+
+/* reels */
+.reels{background:var(--teal);color:#fff}
+.reels .lede{color:#cde3e1}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 26px}
+.tabs button{font:600 16px "Instrument Sans";min-height:44px;padding:0 20px;border-radius:999px;border:2px solid rgba(255,255,255,.5);background:none;color:#fff;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:var(--plum)}
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.ticket{display:grid;grid-template-columns:86px 1fr;background:#fff;color:var(--ink);border-radius:14px;overflow:hidden;text-align:left;font:inherit;border:0;padding:0;cursor:pointer;width:100%;transition:transform .25s}
+.ticket:hover{transform:translateY(-4px) rotate(-.6deg)}
+.stub{background:var(--c,var(--pink));color:#fff;display:grid;place-items:center;border-right:3px dashed #fff;position:relative}
+.stub b{writing-mode:vertical-rl;transform:rotate(180deg);font:900 30px "Big Shoulders Display"}
+.tbody{padding:18px 20px}
+.tbody small{color:var(--soft);font-size:14px;display:block}
+.tbody h3{font-size:28px;margin:4px 0}
+.tbody .role{font-weight:600}
+.more{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:15px;color:var(--soft)}
+.ticket[aria-expanded=true] .more{display:block}
+.hint{font-size:14px;color:var(--pink);font-weight:600;margin-top:6px;display:block}
+.ticket[aria-expanded=true] .hint{display:none}
+
+/* interval */
+.interval{background:var(--pink);color:#fff;text-align:center}
+.interval h2{font-size:clamp(64px,12vw,150px)}
+.interval p{font-size:18px;margin:10px auto 0;max-width:46ch}
+
+/* awards */
+.awards{background:var(--plum);color:#fff}
+.awards .lede{color:#cdbfd4}
+.laurels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:30px;margin-top:44px}
+.laurel{display:grid;grid-template-columns:70px 1fr 70px;align-items:center;gap:10px;text-align:center}
+.laurel svg{width:100%;height:auto;fill:var(--gold)}
+.laurel .r{transform:scaleX(-1)}
+.laurel small{color:var(--gold);font-weight:600;font-size:14px;display:block}
+.laurel h3{font-size:30px;margin:6px 0}
+.laurel p{font-size:15px;color:#cdbfd4;margin:0}
+.host{margin-top:44px;border:2px solid rgba(255,255,255,.2);border-radius:18px;padding:22px 26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.host b{font:900 34px "Big Shoulders Display";color:var(--gold)}
+
+/* beyond */
+.beyond{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(30px,5vw,70px);align-items:start}
+.endcredits{background:var(--mist);border-radius:22px;padding:34px 28px;text-align:center}
+.endcredits dl{margin:0}
+.endcredits dt{font-size:14px;color:var(--soft);margin-top:18px}
+.endcredits dt:first-child{margin-top:0}
+.endcredits dd{margin:2px 0 0;font:700 24px/1.15 "Big Shoulders Display"}
+blockquote{margin:28px 0 0;font:700 clamp(26px,3vw,34px)/1.15 "Big Shoulders Display";color:var(--teal)}
+blockquote cite{display:block;font:400 15px "Instrument Sans";color:var(--soft);margin-top:10px;font-style:normal}
+
+/* gallery */
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,300px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:30px}
+.gal .frame{width:auto;scroll-snap-align:start}
+.galnav{display:flex;gap:10px;margin-top:14px}
+.galnav button,.btn{min-height:44px;padding:0 22px;border-radius:999px;font:600 16px "Instrument Sans";border:2px solid var(--plum);background:#fff;color:var(--plum);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.fill{background:var(--plum);color:#fff}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+
+/* reel + contact */
+.screen{margin-top:30px;aspect-ratio:16/9;border-radius:20px;background:radial-gradient(circle at 50% 40%,var(--teal),var(--plum));display:grid;place-items:center;text-align:center;color:#fff;padding:20px;border:10px solid var(--plum)}
+.screen h3{font-size:clamp(30px,5vw,56px)}
+.screen .btn{margin-top:18px;background:var(--gold);border-color:var(--gold)}
+.contact{background:var(--gold);color:var(--plum)}
+.contact .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.contact .lede{color:var(--plum)}
+footer{background:var(--plum);color:#cdbfd4;padding:30px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{font:900 28px "Big Shoulders Display";color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){.links{width:100%;margin-left:0}.ticket{grid-template-columns:64px 1fr}.laurel{grid-template-columns:48px 1fr 48px}}
+</style>
+</head>
+<body>
+
+<div id="leader" aria-hidden="true"><div class="dial"><span id="count">3</span></div><button id="skip" type="button">Skip intro</button></div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top">ANKITA <b>AMAR</b></a>
+  <div class="links">
+    <a href="#story">Story</a><a href="#reels">Filmography</a><a href="#awards">Awards</a><a href="#beyond">Off screen</a><a href="#stills">Stills</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="billing"><span>Kannada cinema &amp; television</span><span>Mysuru-born, Bengaluru-raised</span></div>
+    <h1 class="name">Ankita<span>Amar</span></h1>
+    <div class="kname kn">ಅಂಕಿತಾ ಅಮರ್</div>
+  </div>
+  <div class="strip" aria-label="Film stills"><div class="frames" id="heroFrames"></div></div>
+  <div class="wrap">
+    <div class="credits">
+      <div><small>Breakout role</small><strong>Anahita in Ibbani Tabbida Ileyali</strong></div>
+      <div><small>On screen since</small><strong>2012, from soaps to the big screen</strong></div>
+      <div><small>Also</small><strong>Singer and Bharatanatyam dancer</strong></div>
+      <div><small>Up next</small><strong>Sathya – Son of Harishchandra</strong></div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section class="band" id="story"><div class="wrap">
+  <h2>The story so far, in four acts</h2>
+  <p class="lede" style="margin-top:14px">Born into a family of theatre artists, Ankita grew up watching her parents on stage. A decade of Kannada television made her a household name, and her first film release won her the state's top debut honours.</p>
+  <div class="acts">
+    <article class="act"><em>Act I</em><h3>Stage-born</h3><p>Born in Mysuru to theatre-artist parents and raised in Bengaluru. Trained in Bharatanatyam and vocal music, and took voice lessons from composer Rajan.</p></article>
+    <article class="act"><em>Act II</em><h3>The small screen</h3><p>Started as young Suguna in <i>Putta Gowri Maduve</i>, then led <i>Kulavadhu</i> and <i>Nammane Yuvarani</i> on Colors Kannada, where Meera became a fan favourite. Went Telugu with <i>Srimathi Srinivas</i> on Star Maa.</p></article>
+    <article class="act"><em>Act III</em><h3>The big screen</h3><p>Signed her first film in 2022. In 2024 came <i>My Hero</i> and Paramvah Studios' <i>Ibbani Tabbida Ileyali</i>, then <i>Just Married</i> in 2025, opposite Shine Shetty.</p></article>
+    <article class="act"><em>Act IV</em><h3>Next reel</h3><p>Hosting the 14th SIIMA awards in 2026, with <i>Sathya – Son of Harishchandra</i>, co-starring Nirup Bhandari, on the way.</p></article>
+  </div>
+</div></section>
+
+<section class="band reels" id="reels"><div class="wrap">
+  <h2>Filmography</h2>
+  <p class="lede" style="margin-top:14px">Choose a category, then tap a ticket to see the full credits.</p>
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-k="film" aria-selected="true">Cinema</button>
+    <button role="tab" data-k="tv" aria-selected="false">Television</button>
+    <button role="tab" data-k="host" aria-selected="false">Host</button>
+  </div>
+  <div class="tickets" id="tickets"></div>
+</div></section>
+
+<section class="band interval"><div class="wrap">
+  <h2>Interval</h2>
+  <p>Grab your popcorn. The second half has trophies.</p>
+</div></section>
+
+<section class="band awards" id="awards"><div class="wrap">
+  <h2>Awards</h2>
+  <p class="lede" style="margin-top:14px">Two of the biggest honours in South Indian cinema, both for her first film, <i>Ibbani Tabbida Ileyali</i> (2024).</p>
+  <div class="laurels" id="laurels"></div>
+  <div class="host"><b>2026</b><span>Host of the 14th South Indian International Movie Awards (SIIMA), the stage where she'd won Best Female Debut.</span></div>
+</div></section>
+
+<section class="band" id="beyond"><div class="wrap beyond">
+  <div>
+    <h2>Off screen</h2>
+    <p class="lede" style="margin-top:14px">Before acting took over, Ankita was on track for a research career. She holds a master's in medical biochemistry from JSS Medical College, Mysuru, and won two gold medals for it.</p>
+    <p class="lede">She also sings and has trained in Bharatanatyam and classical vocal music. That training shows up on screen: <i>Ibbani Tabbida Ileyali</i> is a musical romance.</p>
+    <blockquote>"Every actor must walk a tightrope."<cite>Ankita Amar to Cinema Express, 2024</cite></blockquote>
+  </div>
+  <div class="endcredits">
+    <dl>
+      <dt>Born</dt><dd>Mysuru, Karnataka</dd>
+      <dt>Raised</dt><dd>Bengaluru</dd>
+      <dt>Family</dt><dd>Theatre-artist parents</dd>
+      <dt>Education</dt><dd>MSc Medical Biochemistry, double gold medallist</dd>
+      <dt>Dance</dt><dd>Bharatanatyam</dd>
+      <dt>Music</dt><dd>Classical vocal, voice culture with composer Rajan</dd>
+      <dt>Languages on screen</dt><dd>Kannada, Telugu</dd>
+    </dl>
+  </div>
+</div></section>
+
+<section class="band" id="stills" style="background:var(--mist)"><div class="wrap">
+  <h2>Stills</h2>
+  <div class="gal" id="gal" tabindex="0" aria-label="Stills gallery"></div>
+  <div class="galnav"><button type="button" id="prev" aria-label="Previous still">Previous</button><button type="button" id="next" aria-label="Next still">Next</button></div>
+  <p class="note">Photo slots: add images to an <code>img/</code> folder beside this page and list them in the <code>STILLS</code> array in the script.</p>
+  <div class="screen">
+    <div><h3>Watch "Oh Anahita"</h3><p style="margin:8px 0 0">The 1990s-Bollywood-style song from <i>Ibbani Tabbida Ileyali</i>, conceived ten years before release.</p>
+    <a class="btn" href="https://www.youtube.com/results?search_query=Oh+Anahita+Ibbani+Tabbida+Ileyali">Play on YouTube</a></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Casting and collaborations</h2>
+  <p class="lede" style="margin-top:14px">For film, OTT, television, hosting and brand enquiries, reach Ankita's team through her official channels.</p>
+  <div class="row">
+    <a class="btn fill" href="https://www.instagram.com/ankita.amar/">Instagram @ankita.amar</a>
+    <a class="btn" href="https://www.imdb.com/name/nm12418101/">IMDb</a>
+    <a class="btn" href="https://en.wikipedia.org/wiki/Ankita_Amar">Wikipedia</a>
+  </div>
+  <p class="note" style="color:var(--plum)">Management email and phone to be added before launch.</p>
+</div></section>
+
+<footer><div class="wrap"><b>Fin.</b><span>Ankita Amar · Official profile · Filmography as of December 2026</span></div></footer>
+
+<script>
+{
+const STILLS=[
+  {src:"img/still-1.jpg",cap:"Ibbani Tabbida Ileyali (2024)"},
+  {src:"img/still-2.jpg",cap:"Just Married (2025)"},
+  {src:"img/still-3.jpg",cap:"My Hero (2024)"},
+  {src:"img/still-4.jpg",cap:"Nammane Yuvarani"},
+  {src:"img/still-5.jpg",cap:"SIIMA 2026"},
+  {src:"img/still-6.jpg",cap:"Portrait"}
+];
+const WORKS={
+ film:[
+  {y:"2024",t:"Ibbani Tabbida Ileyali",r:"Anahita Madhumita Banarjee",c:"#d61f69",m:"Musical romance written and directed by Chandrajith Belliappa (debut). Produced by Rakshit Shetty and G. S. Gupta, Paramvah Studios. With Vihan Gowda, Mayuri Nataraja and Girija Shettar. Released 5 September 2024. Won her SIIMA Best Female Debut and Filmfare Critics Best Actress (Kannada)."},
+  {y:"2024",t:"My Hero",r:"Arundhathi, an NGO worker from Madhya Pradesh",c:"#0d5754",m:"Her first film to reach theatres, released ahead of Ibbani Tabbida Ileyali."},
+  {y:"2025",t:"Just Married",r:"Sahana",c:"#f2a900",m:"Romantic family drama directed by C. R. Bobby, produced by B. Ajaneesh Loknath and C. R. Bobby, ABBS Studios. Opposite Shine Shetty, with Devaraj, Anup Bhandari and Sruthi Hariharan. Released 22 August 2025."},
+  {y:"Soon",t:"Sathya – Son of Harishchandra",r:"Lead",c:"#2a1533",m:"Upcoming feature co-starring Nirup Bhandari."},
+  {y:"2022",t:"Aba Jaba Daba",r:"Lead",c:"#6b5d72",m:"Her first film signing, opposite Pruthvi Ambaar, announced on Sankranti 2022. Yet to release."}
+ ],
+ tv:[
+  {y:"2012",t:"Putta Gowri Maduve",r:"Young Suguna",c:"#0d5754",m:"Colors Kannada. Where it all began."},
+  {y:"2014",t:"Kulavadhu",r:"Meera",c:"#d61f69",m:"Colors Kannada, 2014–2019. Her first lead role."},
+  {y:"2019",t:"Nammane Yuvarani",r:"Meera Rajguru",c:"#f2a900",m:"Colors Kannada, 2019–2022. Her pairing with Deepak Gowda as Aniketh made Meera a fan favourite."},
+  {y:"2021",t:"Srimathi Srinivas",r:"Srimathi",c:"#2a1533",m:"Star Maa, 2021–2022. Her Telugu television debut."}
+ ],
+ host:[
+  {y:"2023",t:"Ede Thumbi Haaduvenu",r:"Host",c:"#d61f69",m:"Colors Kannada music show."},
+  {y:"2026",t:"14th SIIMA Awards",r:"Host",c:"#f2a900",m:"South Indian International Movie Awards, Kannada telecast."}
+ ]
+};
+const AWARDS=[
+  {org:"SIIMA",t:"Best Female Debut",s:"Kannada · Ibbani Tabbida Ileyali"},
+  {org:"Filmfare Awards South",t:"Critics Award for Best Actress",s:"Kannada · Ibbani Tabbida Ileyali"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const frame=(s,i)=>`<figure class="frame" style="margin:0"><span class="ph">${i+1}</span><img src="${esc(s.src)}" alt="${esc(s.cap)}" loading="lazy" onerror="this.remove()"><figcaption>${esc(s.cap)}</figcaption></figure>`;
+const strip=STILLS.map(frame).join("");
+document.getElementById("heroFrames").innerHTML=strip+strip;
+const gal=document.getElementById("gal");
+gal.innerHTML=STILLS.map(frame).join("");
+const step=d=>gal.scrollBy({left:d*(gal.firstElementChild.offsetWidth+16),behavior:"smooth"});
+document.getElementById("prev").onclick=()=>step(-1);
+document.getElementById("next").onclick=()=>step(1);
+gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+
+const tick="SIIMA Best Female Debut · Filmfare Critics Best Actress · Ibbani Tabbida Ileyali · Just Married · Nammane Yuvarani · Host, SIIMA 2026 · ".split(" · ").filter(Boolean).map(t=>`<span>★ ${esc(t)}</span>`).join("");
+document.getElementById("tick").innerHTML=tick+tick;
+
+const box=document.getElementById("tickets");
+const show=k=>{
+  box.innerHTML=WORKS[k].map(w=>`<button class="ticket" type="button" aria-expanded="false" style="--c:${w.c}"><span class="stub"><b>${esc(w.y)}</b></span><span class="tbody"><small>Admit one</small><h3>${esc(w.t)}</h3><span class="role">${esc(w.r)}</span><span class="hint">Tap for credits</span><span class="more">${esc(w.m)}</span></span></button>`).join("");
+};
+box.addEventListener("click",e=>{const t=e.target.closest(".ticket");if(t)t.setAttribute("aria-expanded",t.getAttribute("aria-expanded")!=="true")});
+document.getElementById("tabs").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  for(const x of b.parentElement.children)x.setAttribute("aria-selected",x===b);
+  show(b.dataset.k);
+});
+show("film");
+
+const leaf=`<svg viewBox="0 0 60 140" aria-hidden="true">${[0,1,2,3,4,5].map(i=>`<ellipse cx="${20+i*2}" cy="${120-i*20}" rx="7" ry="15" transform="rotate(${-35+i*4} ${20+i*2} ${120-i*20})"/><ellipse cx="${36+i*1.5}" cy="${112-i*20}" rx="6" ry="13" transform="rotate(${40-i*3} ${36+i*1.5} ${112-i*20})"/>`).join("")}<path d="M44 135 Q14 80 30 6" stroke="#f2a900" stroke-width="3" fill="none"/></svg>`;
+document.getElementById("laurels").innerHTML=AWARDS.map(a=>`<div class="laurel">${leaf}<div><small>${esc(a.org)}</small><h3>${esc(a.t)}</h3><p>${esc(a.s)}</p></div><div class="r">${leaf}</div></div>`).join("");
+
+const leader=document.getElementById("leader");
+const done=()=>leader.classList.add("out");
+document.getElementById("skip").onclick=done;
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){done()}else{
+  const dial=leader.querySelector(".dial"),cnt=document.getElementById("count");
+  let t0=performance.now();
+  const run=now=>{
+    const e=(now-t0)/1000;
+    if(e>=3){done();return}
+    cnt.textContent=3-Math.floor(e);
+    dial.style.setProperty("--a",((e%1)*360)+"deg");
+    requestAnimationFrame(run);
+  };
+  requestAnimationFrame(run);
+}
+}
+</script>
+</body>
+</html>
