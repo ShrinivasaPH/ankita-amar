@@ -11,7 +11,7 @@
 <style>
 /*
 VOICE: a premiere-night press kit — bright, warm, playful, confident.
-IDEA: the page behaves like a reel of 35mm film: countdown leader, billing block, ticket stubs, festival laurels, end credits.
+IDEA: the page behaves like a reel of 35mm film: billing block, ticket stubs, festival laurels, end credits.
 PICTURE: a tilted film strip carrying her stills across the hero, under a poster-sized name.
 COLOUR and TYPE: white ground; Mysuru-silk aubergine and peacock teal as deep fields; marigold and kumkum pink as accents. Big Shoulders Display + Instrument Sans + Noto Serif Kannada.
 LAYOUT: poster stack: name across, strip below, billing block; bands alternate white and deep silk to the footer.
@@ -40,14 +40,6 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 .links a{flex:none;text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:600;font-size:15px}
 .links a:hover{background:var(--mist)}
 
-/* leader countdown */
-#leader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#fff;transition:opacity .5s}
-#leader.out{opacity:0;pointer-events:none}
-.dial{width:min(62vw,340px);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;border:6px solid var(--plum);background:conic-gradient(var(--gold) var(--a,0deg),#fff 0)}
-.dial::before,.dial::after{content:"";position:absolute;background:var(--plum)}
-.dial::before{width:2px;height:100%}.dial::after{height:2px;width:100%}
-.dial span{position:relative;z-index:1;font:900 clamp(96px,22vw,180px)/1 "Big Shoulders Display";color:var(--plum);background:#fff;border-radius:50%;width:62%;aspect-ratio:1;display:grid;place-items:center;border:4px solid var(--plum)}
-#skip{position:absolute;bottom:32px;font:600 16px "Instrument Sans";background:none;border:2px solid var(--plum);color:var(--plum);border-radius:999px;padding:10px 22px;cursor:pointer;min-height:44px}
 
 /* hero */
 .hero{padding:clamp(28px,5vw,64px) max(5vw,16px) 0;position:relative;overflow:hidden}
@@ -154,7 +146,6 @@ footer b{font:900 28px "Big Shoulders Display";color:#fff}
 </head>
 <body>
 
-<div id="leader" aria-hidden="true"><div class="dial"><span id="count">3</span></div><button id="skip" type="button">Skip intro</button></div>
 
 <nav><div class="wrap">
   <a class="logo" href="#top">ANKITA <b>AMAR</b></a>
@@ -320,22 +311,6 @@ show("film");
 
 const leaf=`<svg viewBox="0 0 60 140" aria-hidden="true">${[0,1,2,3,4,5].map(i=>`<ellipse cx="${20+i*2}" cy="${120-i*20}" rx="7" ry="15" transform="rotate(${-35+i*4} ${20+i*2} ${120-i*20})"/><ellipse cx="${36+i*1.5}" cy="${112-i*20}" rx="6" ry="13" transform="rotate(${40-i*3} ${36+i*1.5} ${112-i*20})"/>`).join("")}<path d="M44 135 Q14 80 30 6" stroke="#f2a900" stroke-width="3" fill="none"/></svg>`;
 document.getElementById("laurels").innerHTML=AWARDS.map(a=>`<div class="laurel">${leaf}<div><small>${esc(a.org)}</small><h3>${esc(a.t)}</h3><p>${esc(a.s)}</p></div><div class="r">${leaf}</div></div>`).join("");
-
-const leader=document.getElementById("leader");
-const done=()=>leader.classList.add("out");
-document.getElementById("skip").onclick=done;
-if(matchMedia("(prefers-reduced-motion: reduce)").matches){done()}else{
-  const dial=leader.querySelector(".dial"),cnt=document.getElementById("count");
-  let t0=performance.now();
-  const run=now=>{
-    const e=(now-t0)/1000;
-    if(e>=3){done();return}
-    cnt.textContent=3-Math.floor(e);
-    dial.style.setProperty("--a",((e%1)*360)+"deg");
-    requestAnimationFrame(run);
-  };
-  requestAnimationFrame(run);
-}
 }
 </script>
 </body>
