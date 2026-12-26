@@ -356,8 +356,18 @@ const leaf=`<svg viewBox="0 0 60 140" aria-hidden="true">${[0,1,2,3,4,5].map(i=>
 document.getElementById("laurels").innerHTML=AWARDS.map(a=>`<div class="laurel">${leaf}<div><small>${esc(a.org)}</small><h3>${esc(a.t)}</h3><p>${esc(a.s)}</p></div><div class="r">${leaf}</div></div>`).join("");
 const dpBox=document.getElementById("dp"),dpIn=dpBox.firstElementChild;
 const IMG=/\.(jpe?g|png|webp|gif|avif)$/i;
+const hashOf=async u=>{try{const b=await(await fetch(u)).arrayBuffer();const d=await crypto.subtle.digest("SHA-256",b);return[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return null}};
+const skipDupes=async list=>{
+  const name=u=>decodeURIComponent(u.split("/").pop()).toLowerCase();
+  const dpNames=new Set(list.map(name));
+  const dpHashes=new Set((await Promise.all(list.map(hashOf))).filter(Boolean));
+  const keep=[];
+  for(const st of STILLS){const h=await hashOf(st.src);if(!dpNames.has(name(st.src))&&!(h&&dpHashes.has(h)))keep.push(st)}
+  if(keep.length!==STILLS.length)renderStrip(keep);
+};
 const startDP=list=>{
   if(!list.length)return;
+  skipDupes(list);
   dpIn.innerHTML=list.map((u,i)=>`<img src="${esc(u)}" alt="" ${i?'loading="lazy"':''}>`).join("");
   const imgs=[...dpIn.children];imgs[0].classList.add("show");dpBox.classList.add("on");
   if(imgs.length<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
