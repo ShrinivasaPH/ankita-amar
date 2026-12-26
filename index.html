@@ -318,20 +318,30 @@ const renderStrip=list=>{const h=list.map(frame).join("");heroTrack.innerHTML=h+
 renderStrip(STILLS);
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const marquee=(track,speed,gap)=>{
-  const area=track.parentElement;let x=0,w=0,drag=false,hover=false,sx=0,ox=0,moved=0,last=performance.now();
+  const area=track.parentElement;
+  let x=0,w=0,target=0,drag=false,sx=0,ox=0,lastX=0,lastT=0,vel=0,v=-speed,last=performance.now();
+  const base=reduced?0:-speed;
   const measure=()=>{w=(track.scrollWidth+gap)/2};
   const ro=new ResizeObserver(measure);ro.observe(track);
-  area.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hover=true});
-  area.addEventListener("pointerleave",()=>{hover=false});
-  area.addEventListener("pointerdown",e=>{drag=true;sx=e.clientX;ox=x;area.setPointerCapture(e.pointerId);area.classList.add("grabbing")});
-  area.addEventListener("pointermove",e=>{if(drag)x=ox+(e.clientX-sx)});
-  const end=()=>{drag=false;area.classList.remove("grabbing")};
+  area.addEventListener("pointerdown",e=>{drag=true;sx=lastX=e.clientX;lastT=performance.now();ox=target=x;vel=0;area.setPointerCapture(e.pointerId);area.classList.add("grabbing")});
+  area.addEventListener("pointermove",e=>{
+    if(!drag)return;
+    const now=performance.now(),dt=Math.max(now-lastT,1);
+    vel=vel*.6+((e.clientX-lastX)/dt*1000)*.4;
+    lastX=e.clientX;lastT=now;target=ox+(e.clientX-sx);
+  });
+  const end=()=>{if(!drag)return;drag=false;v=Math.max(-2500,Math.min(2500,vel));area.classList.remove("grabbing")};
   area.addEventListener("pointerup",end);area.addEventListener("pointercancel",end);
   const loop=now=>{
-    const dt=Math.min((now-last)/1000,.1);last=now;
-    if(!drag&&!hover&&!reduced)x-=speed*dt;
-    if(w>0){x=((x%w)-w)%w}
-    track.style.transform=`translateX(${x}px)`;
+    const dt=Math.min((now-last)/1000,.05);last=now;
+    if(drag){
+      x+=(target-x)*Math.min(1,dt*18);
+    }else{
+      v+=(base-v)*Math.min(1,dt*1.8);
+      x+=v*dt;
+    }
+    if(w>0){const nx=((x%w)-w)%w;target+=nx-x;ox+=nx-x;x=nx}
+    track.style.transform=`translate3d(${x}px,0,0)`;
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
