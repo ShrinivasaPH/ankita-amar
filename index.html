@@ -64,12 +64,15 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 .credits strong{font:700 24px "Big Shoulders Display";display:block}
 
 .hero .wrap:first-child{position:relative}
-.dp{position:absolute;right:0;top:8px;width:clamp(130px,19vw,260px);aspect-ratio:1;border-radius:50%;padding:7px;background:conic-gradient(var(--gold),var(--pink),var(--teal),var(--gold));box-shadow:0 14px 34px rgba(42,21,51,.25);display:none}
+.dp{position:absolute;right:0;top:50%;transform:translateY(-46%);z-index:5;width:clamp(240px,36vw,470px);aspect-ratio:1;border-radius:50%;padding:10px;background:conic-gradient(var(--gold),var(--pink),var(--teal),var(--gold));box-shadow:0 30px 70px rgba(42,21,51,.35);display:none}
+.dp::before{content:"";position:absolute;inset:-18px;border-radius:50%;border:3px dashed rgba(42,21,51,.35);animation:spin 40s linear infinite}
+.dp::after{content:"";position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(closest-side,rgba(242,169,0,.35),transparent);z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
 .dp.on{display:block}
-.dp div{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--plum);border:4px solid #fff}
+.dp div{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--plum);border:6px solid #fff}
 .dp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
 .dp img.show{opacity:1}
-@media(max-width:600px){.dp{top:0;width:108px;padding:5px}.dp div{border-width:3px}}
+@media(max-width:760px){.dp{position:relative;top:auto;transform:none;margin:34px auto 0;width:min(76vw,320px);padding:7px}.dp div{border-width:4px}.dp::before{inset:-12px}}
 /* marquee */
 .ticker{background:var(--gold);color:var(--plum);overflow:hidden;white-space:nowrap;font:800 22px "Big Shoulders Display";padding:12px 0}
 .ticker div{display:inline-block;animation:roll 30s linear infinite}
@@ -174,10 +177,10 @@ footer b{font:900 28px "Big Shoulders Display";color:#fff}
 
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="dp" id="dp" aria-label="Photos of Ankita Amar"><div></div></div>
     <div class="billing"><span>Kannada cinema &amp; television</span></div>
     <h1 class="name">Ankita<span>Amar</span></h1>
     <div class="kname kn">ಅಂಕಿತಾ ಅಮರ್</div>
+    <div class="dp" id="dp" aria-label="Photos of Ankita Amar"><div></div></div>
   </div>
   <div class="strip" aria-label="Film stills"><div class="frames" id="heroFrames"></div></div>
   <div class="wrap">
