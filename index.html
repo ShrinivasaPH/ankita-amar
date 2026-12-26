@@ -61,6 +61,13 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 .credits small{display:block;color:var(--soft);font-size:14px}
 .credits strong{font:700 24px "Big Shoulders Display";display:block}
 
+.hero .wrap:first-child{position:relative}
+.dp{position:absolute;right:0;top:44px;width:clamp(96px,14vw,190px);aspect-ratio:1;border-radius:50%;padding:7px;background:conic-gradient(var(--gold),var(--pink),var(--teal),var(--gold));box-shadow:0 14px 34px rgba(42,21,51,.25);display:none}
+.dp.on{display:block}
+.dp div{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--plum);border:4px solid #fff}
+.dp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.dp img.show{opacity:1}
+@media(max-width:600px){.dp{top:36px;width:84px;padding:4px}.dp div{border-width:3px}}
 /* marquee */
 .ticker{background:var(--gold);color:var(--plum);overflow:hidden;white-space:nowrap;font:800 22px "Big Shoulders Display";padding:12px 0}
 .ticker div{display:inline-block;animation:roll 30s linear infinite}
@@ -157,6 +164,7 @@ footer b{font:900 28px "Big Shoulders Display";color:#fff}
 
 <header class="hero" id="top">
   <div class="wrap">
+    <div class="dp" id="dp" aria-label="Photos of Ankita Amar"><div></div></div>
     <div class="billing"><span>Kannada cinema &amp; television</span><span>Mysuru-born, Bengaluru-raised</span></div>
     <h1 class="name">Ankita<span>Amar</span></h1>
     <div class="kname kn">ಅಂಕಿತಾ ಅಮರ್</div>
@@ -308,6 +316,42 @@ show("film");
 
 const leaf=`<svg viewBox="0 0 60 140" aria-hidden="true">${[0,1,2,3,4,5].map(i=>`<ellipse cx="${20+i*2}" cy="${120-i*20}" rx="7" ry="15" transform="rotate(${-35+i*4} ${20+i*2} ${120-i*20})"/><ellipse cx="${36+i*1.5}" cy="${112-i*20}" rx="6" ry="13" transform="rotate(${40-i*3} ${36+i*1.5} ${112-i*20})"/>`).join("")}<path d="M44 135 Q14 80 30 6" stroke="#f2a900" stroke-width="3" fill="none"/></svg>`;
 document.getElementById("laurels").innerHTML=AWARDS.map(a=>`<div class="laurel">${leaf}<div><small>${esc(a.org)}</small><h3>${esc(a.t)}</h3><p>${esc(a.s)}</p></div><div class="r">${leaf}</div></div>`).join("");
+const dpBox=document.getElementById("dp"),dpIn=dpBox.firstElementChild;
+const IMG=/\.(jpe?g|png|webp|gif|avif)$/i;
+const startDP=list=>{
+  if(!list.length)return;
+  dpIn.innerHTML=list.map((u,i)=>`<img src="${esc(u)}" alt="" ${i?'loading="lazy"':''}>`).join("");
+  const imgs=[...dpIn.children];imgs[0].classList.add("show");dpBox.classList.add("on");
+  if(imgs.length<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  let k=0;setInterval(()=>{imgs[k].classList.remove("show");k=(k+1)%imgs.length;imgs[k].classList.add("show")},3200);
+};
+const probeDP=async()=>{
+  const found=[];
+  for(let n=1;n<=40;n++){
+    let hit=null;
+    for(const ext of ["jpg","jpeg","png","webp"]){
+      const u=`DP/${n}.${ext}`;
+      if(await new Promise(r=>{const im=new Image();im.onload=()=>r(true);im.onerror=()=>r(false);im.src=u}))  {hit=u;break}
+    }
+    if(!hit)break;found.push(hit);
+  }
+  startDP(found);
+};
+(async()=>{
+  const host=location.hostname;
+  if(host.endsWith("github.io")){
+    const owner=host.split(".")[0],seg=location.pathname.split("/").filter(Boolean)[0];
+    const repo=seg&&!seg.includes(".")?seg:host;
+    try{
+      const r=await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/DP`);
+      if(r.ok){
+        const files=(await r.json()).filter(f=>f.type==="file"&&IMG.test(f.name)).map(f=>"DP/"+encodeURIComponent(f.name));
+        if(files.length){startDP(files.sort(()=>Math.random()-.5));return}
+      }
+    }catch(e){}
+  }
+  probeDP();
+})();
 }
 </script>
 </body>
