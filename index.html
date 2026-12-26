@@ -64,12 +64,12 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 .credits strong{font:700 24px "Big Shoulders Display";display:block}
 
 .hero .wrap:first-child{position:relative}
-.dp{position:absolute;right:0;top:44px;width:clamp(96px,14vw,190px);aspect-ratio:1;border-radius:50%;padding:7px;background:conic-gradient(var(--gold),var(--pink),var(--teal),var(--gold));box-shadow:0 14px 34px rgba(42,21,51,.25);display:none}
+.dp{position:absolute;right:0;top:8px;width:clamp(130px,19vw,260px);aspect-ratio:1;border-radius:50%;padding:7px;background:conic-gradient(var(--gold),var(--pink),var(--teal),var(--gold));box-shadow:0 14px 34px rgba(42,21,51,.25);display:none}
 .dp.on{display:block}
 .dp div{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--plum);border:4px solid #fff}
 .dp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
 .dp img.show{opacity:1}
-@media(max-width:600px){.dp{top:36px;width:84px;padding:4px}.dp div{border-width:3px}}
+@media(max-width:600px){.dp{top:0;width:108px;padding:5px}.dp div{border-width:3px}}
 /* marquee */
 .ticker{background:var(--gold);color:var(--plum);overflow:hidden;white-space:nowrap;font:800 22px "Big Shoulders Display";padding:12px 0}
 .ticker div{display:inline-block;animation:roll 30s linear infinite}
