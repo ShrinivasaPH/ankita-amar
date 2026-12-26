@@ -53,8 +53,10 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 .strip{margin:44px -8vw 0;transform:rotate(-3deg);background:var(--plum);padding:26px 0;position:relative}
 .strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,transparent 0 14px,#fff 14px 30px,transparent 30px 44px)}
 .strip::before{top:7px}.strip::after{bottom:7px}
-.frames{display:flex;gap:14px;padding:0 8vw;animation:roll 40s linear infinite;width:max-content}
-@keyframes roll{to{transform:translateX(-50%)}}
+.frames{display:flex;gap:14px;width:max-content;will-change:transform}
+.drag{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.drag.grabbing{cursor:grabbing}
+.drag img{-webkit-user-drag:none;pointer-events:none}
 .frame{width:clamp(170px,22vw,280px);aspect-ratio:4/5;border-radius:6px;overflow:hidden;position:relative;flex:none;background:linear-gradient(150deg,var(--teal),var(--plum) 70%)}
 .frame img{width:100%;height:100%;object-fit:cover;display:block}
 .frame figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(33,20,42,.85))}
@@ -75,7 +77,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 @media(max-width:760px){.dp{position:relative;top:auto;transform:none;margin:34px auto 0;width:min(76vw,320px);padding:7px}.dp div{border-width:4px}.dp::before{inset:-12px}}
 /* marquee */
 .ticker{background:var(--gold);color:var(--plum);overflow:hidden;white-space:nowrap;font:800 22px "Big Shoulders Display";padding:12px 0}
-.ticker div{display:inline-block;animation:roll 30s linear infinite}
+.ticker div{display:inline-block;will-change:transform}
 .ticker span{padding:0 28px}
 
 /* acts */
@@ -173,7 +175,7 @@ footer b{font:900 28px "Big Shoulders Display";color:#fff}
   </div>
 </div></nav>
 
-<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+<div class="ticker drag" aria-hidden="true"><div id="tick"></div></div>
 
 <header class="hero" id="top">
   <div class="wrap">
@@ -182,7 +184,7 @@ footer b{font:900 28px "Big Shoulders Display";color:#fff}
     <div class="kname kn">ಅಂಕಿತಾ ಅಮರ್</div>
     <div class="dp" id="dp" aria-label="Photos of Ankita Amar"><div></div></div>
   </div>
-  <div class="strip" aria-label="Film stills"><div class="frames" id="heroFrames"></div></div>
+  <div class="strip drag" aria-label="Film stills"><div class="frames" id="heroFrames"></div></div>
   <div class="wrap">
     <div class="credits">
       <div><small>Breakout role</small><strong>Anahita in Ibbani Tabbida Ileyali</strong></div>
@@ -303,8 +305,30 @@ const AWARDS=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const frame=(s,i)=>`<figure class="frame" style="margin:0"><img src="${esc(s.src)}" alt="${esc(s.cap)}" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>${esc(s.cap)}</figcaption></figure>`;
-const strip=STILLS.map(frame).join("");
-document.getElementById("heroFrames").innerHTML=strip+strip;
+const heroTrack=document.getElementById("heroFrames");
+const renderStrip=list=>{const h=list.map(frame).join("");heroTrack.innerHTML=h+h};
+renderStrip(STILLS);
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const marquee=(track,speed,gap)=>{
+  const area=track.parentElement;let x=0,w=0,drag=false,hover=false,sx=0,ox=0,moved=0,last=performance.now();
+  const measure=()=>{w=(track.scrollWidth+gap)/2};
+  const ro=new ResizeObserver(measure);ro.observe(track);
+  area.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hover=true});
+  area.addEventListener("pointerleave",()=>{hover=false});
+  area.addEventListener("pointerdown",e=>{drag=true;sx=e.clientX;ox=x;area.setPointerCapture(e.pointerId);area.classList.add("grabbing")});
+  area.addEventListener("pointermove",e=>{if(drag)x=ox+(e.clientX-sx)});
+  const end=()=>{drag=false;area.classList.remove("grabbing")};
+  area.addEventListener("pointerup",end);area.addEventListener("pointercancel",end);
+  const loop=now=>{
+    const dt=Math.min((now-last)/1000,.1);last=now;
+    if(!drag&&!hover&&!reduced)x-=speed*dt;
+    if(w>0){x=((x%w)-w)%w}
+    track.style.transform=`translateX(${x}px)`;
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+};
+marquee(heroTrack,45,14);
 const gal=document.getElementById("gal");
 gal.innerHTML=STILLS.map(frame).join("");
 const step=d=>gal.scrollBy({left:d*(gal.firstElementChild.offsetWidth+16),behavior:"smooth"});
@@ -314,6 +338,7 @@ gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="A
 
 const tick="SIIMA Best Female Debut · Filmfare Critics Best Actress · Ibbani Tabbida Ileyali · Just Married · Nammane Yuvarani · Host, SIIMA 2026 · ".split(" · ").filter(Boolean).map(t=>`<span>★ ${esc(t)}</span>`).join("");
 document.getElementById("tick").innerHTML=tick+tick;
+marquee(document.getElementById("tick"),60,0);
 
 const box=document.getElementById("tickets");
 const show=k=>{
