@@ -77,6 +77,10 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 .dp figure img{position:absolute;inset:0;width:100%;height:100%}
 .dp .bg{object-fit:cover;filter:blur(18px) saturate(1.2);transform:scale(1.25)}
 .dp .fg{object-fit:contain;object-position:center 30%;transform:scale(1.1)}
+.totop{position:fixed;right:max(18px,3vw);bottom:max(18px,3vw);z-index:30;width:52px;height:52px;border-radius:50%;border:0;background:var(--pink);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(42,21,51,.35),0 0 0 3px #fff;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--gold);color:var(--plum)}
+.totop svg{width:22px;height:22px}
 @media(max-width:760px){.dp{position:relative;top:auto;transform:none;margin:34px auto 0;width:min(76vw,320px);padding:7px}.dp div{border-width:4px}.dp::before{inset:-12px}}
 /* marquee */
 .ticker{background:var(--gold);color:var(--plum);overflow:hidden;white-space:nowrap;font:800 22px "Big Shoulders Display";padding:12px 0}
@@ -273,6 +277,7 @@ footer b{font:900 28px "Big Shoulders Display";color:#fff}
   </div>
 </div></section>
 
+<button class="totop" id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
 <footer><div class="wrap"><b>Fin.</b><span>© 2026 Ankita Amar. All rights reserved.</span></div></footer>
 
 <script>
@@ -357,6 +362,10 @@ show("film");
 
 const leaf=`<svg viewBox="0 0 60 140" aria-hidden="true">${[0,1,2,3,4,5].map(i=>`<ellipse cx="${20+i*2}" cy="${120-i*20}" rx="7" ry="15" transform="rotate(${-35+i*4} ${20+i*2} ${120-i*20})"/><ellipse cx="${36+i*1.5}" cy="${112-i*20}" rx="6" ry="13" transform="rotate(${40-i*3} ${36+i*1.5} ${112-i*20})"/>`).join("")}<path d="M44 135 Q14 80 30 6" stroke="#f2a900" stroke-width="3" fill="none"/></svg>`;
 document.getElementById("laurels").innerHTML=AWARDS.map(a=>`<div class="laurel">${leaf}<div><small>${esc(a.org)}</small><h3>${esc(a.t)}</h3><p>${esc(a.s)}</p></div><div class="r">${leaf}</div></div>`).join("");
+const toTop=document.getElementById("totop");
+const onScroll=()=>toTop.classList.toggle("on",scrollY>innerHeight*.8);
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+toTop.onclick=()=>scrollTo({top:0,behavior:reduced?"auto":"smooth"});
 const dpBox=document.getElementById("dp"),dpIn=dpBox.firstElementChild;
 const IMG=/\.(jpe?g|png|webp|gif|avif)$/i;
 const hashOf=async u=>{try{const b=await(await fetch(u)).arrayBuffer();const d=await crypto.subtle.digest("SHA-256",b);return[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return null}};
