@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Instrument+Sans:ital,wght@0,400;0,600;1,400&family=Noto+Serif+Kannada:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/brands.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css">
 <style>
 /*
 VOICE: a premiere-night press kit: bright, warm, playful, confident.
@@ -141,8 +143,16 @@ blockquote cite{display:block;font:400 15px "Instrument Sans";color:var(--soft);
 .screen h3{font-size:clamp(30px,5vw,56px)}
 .screen .btn{margin-top:18px;background:var(--gold);border-color:var(--gold)}
 .contact{background:var(--gold);color:var(--plum)}
-.contact .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .contact .lede{color:var(--plum)}
+.socials{display:flex;gap:16px;flex-wrap:wrap;margin-top:28px}
+.so{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:26px;text-decoration:none;box-shadow:0 8px 20px rgba(42,21,51,.22),inset 0 0 0 2px rgba(255,255,255,.25);transition:transform .25s,box-shadow .25s;position:relative}
+.so:hover{transform:translateY(-4px) scale(1.06);box-shadow:0 14px 28px rgba(42,21,51,.3),inset 0 0 0 2px rgba(255,255,255,.35)}
+.so.ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.so.fb{background:#1877f2}
+.so.imdb{background:#f5c518;color:#000;font-size:34px}
+.so.wiki{background:#fff;color:#202122;box-shadow:0 8px 20px rgba(42,21,51,.18),inset 0 0 0 1px #a2a9b1}
+.so::after{content:attr(aria-label);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);font:600 13px "Instrument Sans";color:var(--plum);white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.so:hover::after,.so:focus-visible::after{opacity:1}
 footer{background:var(--plum);color:#cdbfd4;padding:30px max(5vw,16px);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer b{font:900 28px "Big Shoulders Display";color:#fff}
@@ -247,11 +257,11 @@ footer b{font:900 28px "Big Shoulders Display";color:#fff}
 <section class="band contact" id="contact"><div class="wrap">
   <h2>Casting and collaborations</h2>
   <p class="lede" style="margin-top:14px">For film, OTT, television, hosting and brand enquiries, reach Ankita's team through her official channels.</p>
-  <div class="row">
-    <a class="btn fill" target="_blank" rel="noopener" href="https://www.instagram.com/ankita.amar/">Instagram @ankita.amar</a>
-    <a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/profile.php?id=100064021801239">Facebook</a>
-    <a class="btn" target="_blank" rel="noopener" href="https://www.imdb.com/name/nm12418101/">IMDb</a>
-    <a class="btn" target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Ankita_Amar">Wikipedia</a>
+  <div class="socials">
+    <a class="so ig" target="_blank" rel="noopener" href="https://www.instagram.com/ankita.amar/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a class="so fb" target="_blank" rel="noopener" href="https://www.facebook.com/profile.php?id=100064021801239" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a class="so imdb" target="_blank" rel="noopener" href="https://www.imdb.com/name/nm12418101/" aria-label="IMDb"><i class="fa-brands fa-imdb"></i></a>
+    <a class="so wiki" target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Ankita_Amar" aria-label="Wikipedia"><i class="fa-brands fa-wikipedia-w"></i></a>
   </div>
 </div></section>
 
